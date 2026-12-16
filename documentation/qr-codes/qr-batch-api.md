@@ -53,7 +53,7 @@ Each entry in the array uses the same options as the [single QR endpoint](/docum
 |    `size`    |                   Width and height of the image in pixels               |           |    `150`     |
 |   `margin`   |                        Whitespace around the QR image                   |           |     `4`      |
 |    `dark`    |                 Hex color for "dark" QR cells (e.g. `000`)              |           |   `000000`   |
-|   `light`    |                Hex color for "light" QR cells (e.g. `fff`)              |           |   `ffffff`   |
+|   `light`    | Background color. Use a hex color or [`transparent`](/documentation/qr-codes/#transparent-backgrounds). |           |   `ffffff`   |
 |  `ecLevel`   |                     Error correction level (`L`, `M`, `Q`, `H`)         |           | `M` (`H` with a center image) |
 
 Appearance options supported by the single QR endpoint — including `dotStyle`, `finderStyle`, `finderDotStyle`, `finderColor`, `centerImageUrl`, `centerImageSizeRatio`, `centerImageWidth`, `centerImageHeight`, `caption`, `captionFontFamily`, `captionFontSize`, and `captionFontColor` — may also be set per entry.
@@ -65,7 +65,8 @@ The top-level request body additionally accepts:
 | `zipFilename`  |  File name of the returned ZIP archive          | `qr-codes.zip`  |
 
 <Admonition type="note">
-  `format=base64` is not supported for batch generation. Use `png`, `svg`, or `jpg`.
+  Use `png` or `svg` to preserve transparency. JPEG (`jpg`) renders transparent areas on white.
+  Batch generation does not support `format=base64`.
 </Admonition>
 
 ## Response
@@ -81,11 +82,11 @@ curl -X POST https://quickchart.io/qr/batch \
   -d '[
     { "text": "https://example.com/1", "filename": "first-code", "size": 300 },
     { "text": "https://example.com/2", "filename": "second-code", "dark": "f00", "light": "0ff" },
-    { "text": "wifi-password", "format": "svg", "ecLevel": "H" }
+    { "text": "wifi-password", "format": "svg", "light": "transparent", "ecLevel": "H" }
   ]'
 ```
 
-The resulting `qr-codes.zip` will contain `first-code.png`, `second-code.png`, and `qr-3.svg`.
+The resulting `qr-codes.zip` will contain `first-code.png`, `second-code.png`, and `qr-3.svg`. Only `qr-3.svg` has a transparent background.
 
 ## Limits
 

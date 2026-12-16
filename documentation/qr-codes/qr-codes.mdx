@@ -26,7 +26,7 @@ Build your customized QR code using the following query parameters. You may also
 |        margin        |                         Whitespace around QR image, in modules                         |           |                4                 |
 |         size         |                  Width and height of the image in pixels (maximum 3000)                   |           |               150                |
 |         dark         |                  Hex color code of "dark" QR grid cells                   |           |          000000 (black)          |
-|        light         |                  Hex color code of "light" QR grid cells                  |           |          ffffff (white)          |
+|        light         | Background color, including the margin. Use a hex color or [`transparent`](#transparent-backgrounds). |           |          ffffff (white)          |
 |     finderColor      |  Hex color of the three finder patterns (corners). Defaults to `dark`.     |           |                                  |
 |       dotStyle       | Shape of data modules: `square`, `dot` (aka `dots`/`round`/`circle`), or `rounded` |           |              square              |
 |     finderStyle      | Shape of finder patterns: `square`, `rounded`, or `circle` (aka `dot`/`dots`)      |           |              square              |
@@ -49,13 +49,13 @@ Build your customized QR code using the following query parameters. You may also
 
 ## Customizing QR code appearance
 
-To customize the color of your QR code, use `dark` and `light`. The parameters must be hex color codes (e.g. `dark=000000`, `light=ffffff`). For a transparent background, set `light` to `0000`.
+Use `dark` for the foreground and `light` for the background. The defaults are black (`dark=000000`) on white (`light=ffffff`). You can also set [`light=transparent`](#transparent-backgrounds).
 
 Set the whitespace around QR image in modules with query parameter `margin` (defaults to 4), `size` determines the pixel dimensions of the image (defaults to 150), and error correction level with `ecLevel` (valid values: L, M, Q, H).
 
 The QR endpoint produces a PNG image by default. Use `format=svg` for SVG or `format=jpg` for JPEG. `format=base64` returns a base64-encoded PNG as plain text, without a data URI prefix. Format names are case-insensitive and may have a leading dot, such as `.svg`.
 
-Keep enough contrast between `dark` and `light` for a scanner to read the code. Styled QR codes accept 3-, 4-, 6-, or 8-digit hex colors, with or without `#`; color names are not supported for these parameters.
+Styled QR codes accept 3-, 4-, 6-, or 8-digit hex colors. If you include a leading `#` in a URL, encode it as `%23`. Keep enough contrast between the code and its background for a scanner to read it.
 
 Here's the same code as above but URL encoded with more error protection, colors, and in SVG format:
 
@@ -70,6 +70,23 @@ Here's the same code as above but URL encoded with more error protection, colors
 />
 
 Use our [interactive QR code generator](https://quickchart.io/qr-code-api/) to preview API behavior and test things out. You may also be interested in how to [generate QR codes in a spreadsheet](/documentation/generate-qr-codes-excel-google-sheets/).
+
+### Transparent backgrounds
+
+Set `light=transparent` in the URL or `"light": "transparent"` in a JSON request. The background stays transparent even when you add a caption or style the QR code.
+
+<CodeWithHighlights wrap code="https://quickchart.io/qr?text=https%3A%2F%2Fexample.com&**light=transparent**" />
+
+<img
+  loading="lazy"
+  alt="QR code for example.com with a transparent background on a light blue surface"
+  src="https://quickchart.io/qr?text=https%3A%2F%2Fexample.com&light=transparent"
+  style={{ backgroundColor: '#dbeafe' }}
+/>
+
+The light blue behind this QR code comes from the page. Test your code on its final background to make sure it scans.
+
+PNG, SVG, and base64-encoded PNG preserve transparency. JPEG (`jpg` or `jpeg`) renders transparent areas on white.
 
 ## Styled QR codes
 
