@@ -53,7 +53,7 @@ Each entry in the array uses the same options as the [single QR endpoint](/docum
 |    `size`    |                   Width and height of the image in pixels               |           |    `150`     |
 |   `margin`   |                        Whitespace around the QR image                   |           |     `4`      |
 |    `dark`    |                 Hex color for "dark" QR cells (e.g. `000`)              |           |   `000000`   |
-|   `light`    |                Hex color for "light" QR cells (e.g. `fff`)              |           |   `ffffff`   |
+|   `light`    |   Hex color for "light" QR cells (e.g. `fff`), or `transparent`         |           |   `ffffff`   |
 |  `ecLevel`   |                     Error correction level (`L`, `M`, `Q`, `H`)         |           | `M` (`H` with a center image) |
 
 Appearance options supported by the single QR endpoint — including `dotStyle`, `finderStyle`, `finderDotStyle`, `finderColor`, `centerImageUrl`, `centerImageSizeRatio`, `centerImageWidth`, `centerImageHeight`, `caption`, `captionFontFamily`, `captionFontSize`, and `captionFontColor` — may also be set per entry.

@@ -26,7 +26,7 @@ Build your customized QR code using the following query parameters. You may also
 |        margin        |                         Whitespace around QR image, in modules                         |           |                4                 |
 |         size         |                  Width and height of the image in pixels (maximum 3000)                   |           |               150                |
 |         dark         |                  Hex color code of "dark" QR grid cells                   |           |          000000 (black)          |
-|        light         |                  Hex color code of "light" QR grid cells                  |           |          ffffff (white)          |
+|        light         | Hex color code of "light" QR grid cells and background, or `transparent` |           |          ffffff (white)          |
 |     finderColor      |  Hex color of the three finder patterns (corners). Defaults to `dark`.     |           |                                  |
 |       dotStyle       | Shape of data modules: `square`, `dot` (aka `dots`/`round`/`circle`), or `rounded` |           |              square              |
 |     finderStyle      | Shape of finder patterns: `square`, `rounded`, or `circle` (aka `dot`/`dots`)      |           |              square              |
@@ -49,7 +49,9 @@ Build your customized QR code using the following query parameters. You may also
 
 ## Customizing QR code appearance
 
-To customize the color of your QR code, use `dark` and `light`. The parameters must be hex color codes (e.g. `dark=000000`, `light=ffffff`). For a transparent background, set `light` to `0000`.
+To customize the color of your QR code, use `dark` and `light`. The parameters must be hex color codes (e.g. `dark=000000`, `light=ffffff`).
+
+For a transparent background, set `light=transparent`. A hex color with an alpha channel, such as `0000` or `ffffff00`, also works. Transparency is supported in PNG, SVG, and base64 output. JPEG has no transparency, so a JPEG QR code with a transparent or semi-transparent `light` color is rendered on a white background.
 
 Set the whitespace around QR image in modules with query parameter `margin` (defaults to 4), `size` determines the pixel dimensions of the image (defaults to 150), and error correction level with `ecLevel` (valid values: L, M, Q, H).
 
