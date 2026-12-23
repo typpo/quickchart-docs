@@ -37,6 +37,22 @@ To generate a QR code for every row in the spreadsheet, copy the formula to each
 
 That’s it! You should be able to scan one of these QR codes with your phone.
 
+## Use your API key for larger batches
+
+Printing 500 inventory labels? Your spreadsheet can request all 500 QR codes as soon as you open it. The free plan allows 60 QR codes per minute. [QuickChart Professional](https://quickchart.io/pricing/qr/) ($40/month) removes the per-minute limit and raises your monthly allowance to 10,000 QR codes.
+
+**Keep your API key private.** Anyone who can read the spreadsheet or the image URLs can use your key. If you need to share the spreadsheet, [generate signed URLs](/documentation/authentication/#signing-requests) on your server and use those in the sheet.
+
+In a private spreadsheet, add a tab named `Settings` and paste the API key you received at signup into cell `A1`. Back on your original tab, enter this formula in `B2` and fill it down.
+
+```text
+=IF(A2="", "", IMAGE("https://quickchart.io/qr?text=" & ENCODEURL(A2) & "&key=" & ENCODEURL(Settings!$A$1)))
+```
+
+The `&key=` parameter authenticates each request. As you fill down, `A2` changes to `A3`, `A4`, and so on, while `Settings!$A$1` stays fixed. Empty rows stay blank. Scanning the QR code returns only the value from column A.
+
+**Using one of the [templates below](#qr-sheet-templates)?** In your copy, add the same `Settings` tab. Edit the formula in `C3` in Google Sheets or `D3` in Excel. Replace `ENCODEURL(A3)` with `ENCODEURL(A3) & "&key=" & ENCODEURL(Settings!$A$1)` and fill down. In the Excel template, exclude column D from your print area because it displays the full URL with your key.
+
 ## QR sheet templates
 
 To make things easier, we’ve created template spreadsheets. These spreadsheets automatically generate QR codes for URLs and other data you put in Column A.
